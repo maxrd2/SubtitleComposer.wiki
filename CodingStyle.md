@@ -12,7 +12,6 @@
 * Single character variable names are only okay for counters and temporaries, where the purpose of the variable is obvious
 * Wait when declaring a variable until it is needed
 
-
     // Wrong
     int a, b;
     char *c, *d;
