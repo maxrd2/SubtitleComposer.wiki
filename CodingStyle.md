@@ -2,15 +2,15 @@
 
 ## Indentation
 
-4 spaces are used for indentation
-Spaces, not tabs!
+* 1 tab is used for indentation
+* Tab, not spaces!
 
 ## Declaring variables
 
-Declare each variable on a separate line
-Avoid short or meaningless names (e.g. “a”, “rbarr”, “nughdeget”)
-Single character variable names are only okay for counters and temporaries, where the purpose of the variable is obvious
-Wait when declaring a variable until it is needed
+* Declare each variable on a separate line
+* Avoid short or meaningless names (e.g. “a”, “rbarr”, “nughdeget”)
+* Single character variable names are only okay for counters and temporaries, where the purpose of the variable is obvious
+* Wait when declaring a variable until it is needed
 
 // Wrong
 int a, b;
@@ -21,10 +21,10 @@ int height;
 int width;
 char *nameOfThis;
 char *nameOfThat;
+``
 
-
-Variables and functions start with a lower-case letter. Each consecutive word in a variable’s name starts with an upper-case letter
-Avoid abbreviations
+* Variables and functions start with a lower-case letter. Each consecutive word in a variable’s name starts with an upper-case letter
+* Avoid abbreviations
 
 // Wrong
 short Cntr;
@@ -34,15 +34,15 @@ char ITEM_DELIM = '\t';
 short counter;
 char itemDelimiter = '\t';
 
-Classes always start with an upper-case letter. Public classes start with a ‘Q’ (QRgb) followed by an upper case letter. Public functions most often start with a ‘q’ (qRgb).
-Acronyms are camel-cased (e.g. QXmlStreamReader, not QXMLStreamReader).
+* Classes always start with an upper-case letter. Public classes start with a ‘Q’ (QRgb) followed by an upper case letter. Public functions most often start with a ‘q’ (qRgb).
+* Acronyms are camel-cased (e.g. QXmlStreamReader, not QXMLStreamReader).
 
 ## Whitespace
 
-Use blank lines to group statements together where suited
-Always use only one blank line
-Do not use space after a keyword
-Always use one single space before a curly brace:
+* Use blank lines to group statements together where suited
+* Always use only one blank line
+* Do not use space after a keyword
+* Always use one single space before a curly brace:
 
 // Wrong
 if (foo){
@@ -52,15 +52,15 @@ if (foo){
 if(foo) {
 }
 
-For pointers or references, always use a single space between the type and ‘*’ or ‘&’, but no space between the ‘*’ or ‘&’ and the variable name:
+* For pointers or references, always use a single space between the type and ‘*’ or ‘&’, but no space between the ‘*’ or ‘&’ and the variable name:
 
 char *x;
 const QString &myString;
 const char * const y = "hello";
 
-Surround binary operators with spaces
-No space after a cast
-Avoid C-style casts when possible
+* Surround binary operators with spaces
+* No space after a cast
+* Avoid C-style casts when possible
 
 // Wrong
 char* blockOfMemory = (char* ) malloc(data.size());
