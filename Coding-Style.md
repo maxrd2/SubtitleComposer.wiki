@@ -280,7 +280,7 @@ Commas go at the end of wrapped lines; operators start at the beginning of the n
 ### Inheritance and the `virtual` keyword
 
 When reimplementing a virtual method, do not put the `virtual` keyword in the header file.
-On Qt5, annotate them with the Q_DECL_OVERRIDE [qt-project.org] macro after the function declaration, just before the ‘;’ (or the ‘{’ ).
+On Qt5, annotate them with the [Q_DECL_OVERRIDE](http://qt-project.org/doc/qt-5.0/qtcore/qtglobal.html#Q_DECL_OVERRIDE) macro after the function declaration, just before the ‘;’ (or the ‘{’ ).
 
 ### General exception
 
