@@ -1,1 +1,1 @@
-Welcome to the subtitlecomposer wiki!
+Welcome to the SubtitleComposer wiki!
