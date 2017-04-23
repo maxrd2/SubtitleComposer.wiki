@@ -1,33 +1,52 @@
 Since a lot of distros do not include recent Subtitle Composer version in their packages you can build it from sources. To install it under your $HOME/subtitlecomposer (no need for root privileges) you should so something like this:
 
-1. Install all build dependencies and their dev packates:
+1. Install all build dependencies and their dev packages:
+git curl
 kcoreaddons sonnet kcodecs kross kxmlgui ki18n gstreamer cmake extra-cmake-modules
 2. Eventually build and install optional dependecies:
-xine-lib (lib)mpv pocketsphinx
+xine-lib (lib)mpv
 3. Prepare build/install location
 ```bash
-cd ~
-mkdir subtitlecomposer
+scpath="$HOME/subtitlecomposer"
+mkdir -p $scpath/src
 ```
-4. Clone subtitlecomposer git repository
+4. If you want to using Qt/KDE/Frameworks that are not installed in standard prefix do this:
 ```bash
-git clone https://github.com/maxrd2/subtitlecomposer.git subtitlecomposer-src
+export CMAKE_PREFIX_PATH=/path/to/your/kde:/path/to/your/qt:/path/to/something-else:$CMAKE_PREFIX_PATH
 ```
-5. Start the build process
+5. Build/install sphinxbase
 ```bash
-cd subtitlecomposer-src
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/subtitlecomposer -DLIB_INSTALL_DIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
+curl -L "http://downloads.sourceforge.net/project/cmusphinx/sphinxbase/5prealpha/sphinxbase-5prealpha.tar.gz" | tar -xz -C $scpath/src
+cd $scpath/src/sphinxbase-5prealpha
+./configure --prefix=$scpath --without-python
 make -j4
+make install
 ```
-6. And when it's done install it to directory created in step 3
+6. Build/install pocketsphinx
 ```bash
+curl -L "http://downloads.sourceforge.net/cmusphinx/pocketsphinx/5prealpha/pocketsphinx-5prealpha.tar.gz" | tar -xz -C $scpath/src
+cd $scpath/src/pocketsphinx-5prealpha
+./configure --prefix=$scpath --without-python
+make -j4
+make install
+```
+7. Clone subtitlecomposer git repository
+```bash
+git clone https://github.com/maxrd2/subtitlecomposer.git $scpath/src/subtitlecomposer
+```
+8. Build/install subtitlecomposer
+```bash
+cd $scpath/src/subtitlecomposer
+export CMAKE_PREFIX_PATH=$scpath:$CMAKE_PREFIX_PATH
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$scpath -DLIB_INSTALL_DIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
+make -j4
 make install
 ```
 7. You can start Subtitle Composer by invoking following
 ```bash
-XDG_DATA_HOME=$HOME/subtitlecomposer/share ~/subtitlecomposer/bin/subtitlecomposer
+XDG_DATA_HOME=$scpath/share $scpath/bin/subtitlecomposer
 ```
 8. To add it to KDE start menu, finder and file associations
 ```bash
-sed -r -e 's/^Exec=/\0'${HOME//\//\\\/}'\/subtitlecomposer\/bin\//' -e 's/^(Icon=).*$/\1'${HOME//\//\\\/}'\/subtitlecomposer\/share\/icons\/hicolor\/128x128\/apps\/subtitlecomposer.png/' $HOME/subtitlecomposer/share/applications/subtitlecomposer.desktop > $HOME/.local/share/applications/subtitlecomposer.desktop
+sed -r -e 's/^Exec=/\0'${scpath//\//\\\/}'\/bin\//' -e 's/^(Icon=).*$/\1'${scpath//\//\\\/}'\/share\/icons\/hicolor\/128x128\/apps\/subtitlecomposer.png/' $scpath/share/applications/subtitlecomposer.desktop > $HOME/.local/share/applications/subtitlecomposer.desktop
 ```
