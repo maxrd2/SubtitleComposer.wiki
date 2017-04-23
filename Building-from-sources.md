@@ -1,4 +1,4 @@
-Since a lot of distros do not include recent Subtitle Composer version in their packages you can build it from sources. To install it under your $HOME/subtitlecomposer (no need for root privileges) you should so something like this:
+Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, you can uninstall it by deleting single directory) you should do something like this:
 
 1. Install all build dependencies and their dev packages:
 git curl
@@ -10,7 +10,7 @@ xine-lib (lib)mpv
 scpath="$HOME/subtitlecomposer"
 mkdir -p $scpath/src
 ```
-4. If you want to using Qt/KDE/Frameworks that are not installed in standard prefix do this:
+4. If you want to use Qt/KDE/Frameworks that are not installed in standard prefix/location do this:
 ```bash
 export CMAKE_PREFIX_PATH=/path/to/your/kde:/path/to/your/qt:/path/to/something-else:$CMAKE_PREFIX_PATH
 ```
