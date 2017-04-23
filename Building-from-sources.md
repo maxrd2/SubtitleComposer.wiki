@@ -1,4 +1,4 @@
-Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, you can uninstall it by deleting single directory) you should do something like this:
+Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, and you can uninstall by simply deleting that directory) you can do something like this:
 
 1. Install all build dependencies and their dev packages:
 git curl
