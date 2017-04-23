@@ -3,7 +3,7 @@ Since a lot of distros do not include recent Subtitle Composer version in their 
 1. Install all build dependencies and their dev packates:
 kcoreaddons sonnet kcodecs kross kxmlgui ki18n gstreamer cmake extra-cmake-modules
 2. Eventually build and install optional dependecies:
-xine-lib mpv pocketsphinx
+xine-lib (lib)mpv pocketsphinx
 3. Prepare build/install location
 ```bash
 cd ~
