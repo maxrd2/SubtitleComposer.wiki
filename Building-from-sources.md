@@ -48,5 +48,6 @@ XDG_DATA_HOME=$scpath/share $scpath/bin/subtitlecomposer
 ```
 10. To add it to KDE start menu, finder and file associations
 ```bash
+mkdir -p $HOME/.local/share/applications
 sed -r -e 's/^Exec=/\0XDG_DATA_HOME='${scpath//\//\\\/}'\/share\/ '${scpath//\//\\\/}'\/bin\//' -e 's/^(Icon=).*$/\1'${scpath//\//\\\/}'\/share\/icons\/hicolor\/128x128\/apps\/subtitlecomposer.png/' $scpath/share/applications/subtitlecomposer.desktop > $HOME/.local/share/applications/subtitlecomposer.desktop
 ```
