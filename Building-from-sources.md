@@ -1,7 +1,22 @@
 Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, and you can uninstall by simply deleting that directory) you can do something like this:
 
 1. Install all build dependencies and their dev packages:
-git curl kcoreaddons sonnet kcodecs kross kxmlgui ki18n ffmpeg phonon4qt5 cmake extra-cmake-modules
+```bash
+### Arch Linux:
+sudo pacman -S git curl kcoreaddons sonnet kcodecs kross kxmlgui ki18n ffmpeg cmake extra-cmake-modules
+# Install recommended GStreamer and MPV
+sudo pacman -S gstreamer libmpv
+# Install optional packages
+sudo pacman -S phonon4qt5 xine-lib kross-interpreters ruby python
+
+### Ubuntu 16.04, Mint 18.2 (can someone please confirm if this is same on debian and other versions?):
+# if your distro doesn't have ffmpeg v3+ you can install it from ppa:jonathonf/ffmpeg-3
+sudo apt-get install build-essential git cmake extra-cmake-modules qtdeclarative5-dev kross-dev libavformat-dev
+# Install recommended GStreamer and MPV
+sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-good1.0-dev libgstreamer-plugins-base1.0-dev libmpv-dev
+# Install optional packages
+sudo apt-get install libphonon4qt5-dev libphonon4qt5experimental-dev libxine2-dev
+```
 2. Eventually build and install optional dependecies:
 xine-lib (lib)mpv gstreamer
 3. Prepare build/install location
