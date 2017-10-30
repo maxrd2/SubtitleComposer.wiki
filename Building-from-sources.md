@@ -1,14 +1,14 @@
 Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, and you can uninstall by simply deleting that directory) you can do something like this:
 
 1. Install all build dependencies and their dev packages:
-git curl
-kcoreaddons sonnet kcodecs kross kxmlgui ki18n gstreamer cmake extra-cmake-modules
+git curl kcoreaddons sonnet kcodecs kross kxmlgui ki18n ffmpeg phonon4qt5 cmake extra-cmake-modules
 2. Eventually build and install optional dependecies:
-xine-lib (lib)mpv
+xine-lib (lib)mpv gstreamer
 3. Prepare build/install location
 ```bash
 scpath="$HOME/subtitlecomposer"
 mkdir -p $scpath/src
+export PKG_CONFIG_PATH=$scpath/lib/pkgconfig:$PKG_CONFIG_PATH
 ```
 4. If you want to use Qt/KDE/Frameworks that are not installed in standard prefix/location do this:
 ```bash
