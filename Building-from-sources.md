@@ -53,7 +53,7 @@ git clone https://github.com/maxrd2/subtitlecomposer.git $scpath/src/subtitlecom
 ```bash
 cd $scpath/src/subtitlecomposer
 export CMAKE_PREFIX_PATH=$scpath:$CMAKE_PREFIX_PATH
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$scpath -DLIB_INSTALL_DIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF -DCMAKE_CXX_FLAGS="-I $scpath/include"
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$scpath -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF -DCMAKE_CXX_FLAGS="-I $scpath/include"
 make -j4
 make install
 ```
