@@ -67,8 +67,8 @@ export PKG_CONFIG_PATH=$scpath/lib/pkgconfig:$PKG_CONFIG_PATH
 
 ### 4. Build/install sphinxbase
 ```bash
-curl -L "http://downloads.sourceforge.net/project/cmusphinx/sphinxbase/5prealpha/sphinxbase-5prealpha.tar.gz" | tar -xz -C $scpath/src
-cd $scpath/src/sphinxbase-5prealpha
+curl -L 'https://github.com/cmusphinx/sphinxbase/archive/master.tar.gz' | tar -xz -C $scpath/src sphinxbase-master
+cd $scpath/src/sphinxbase-master
 ./configure --prefix=$scpath --without-python
 make -j4
 make install
@@ -76,8 +76,8 @@ make install
 
 ### 5. Build/install pocketsphinx
 ```bash
-curl -L "http://downloads.sourceforge.net/cmusphinx/pocketsphinx/5prealpha/pocketsphinx-5prealpha.tar.gz" | tar -xz -C $scpath/src
-cd $scpath/src/pocketsphinx-5prealpha
+curl -L 'https://github.com/cmusphinx/pocketsphinx/archive/master.tar.gz' | tar -xz -C $scpath/src pocketsphinx-master
+cd $scpath/src/pocketsphinx-master
 ./configure --prefix=$scpath --without-python
 make -j4
 make install
