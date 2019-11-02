@@ -1,4 +1,10 @@
-Since a lot of distros do not include recent Subtitle Composer version in their packages you should build it from sources to get the latest features. To install it under your $HOME/subtitlecomposer (no need for root privileges, and you can uninstall by simply deleting that directory) you can do something like this:
+A lot of distros do not include recent Subtitle Composer version in their packages.
+You should build it from sources to:
+
+  * try the latest improvements
+  * produce useful bug reports with useful stack trace
+
+All sources and binaries will end up in $HOME/subtitlecomposer (no need for root privileges, and you can uninstall by simply deleting that directory). You can tweak that directory in step 2 below.
 
 ### 1. Install all build dependencies and their dev packages:
 #### Arch Linux:
@@ -54,16 +60,16 @@ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-good1.0-dev libgst
 sudo apt-get install libphonon4qt5-dev libphonon4qt5experimental-dev libxine2-dev
 ```
 
-#### If you want to use Qt/KDE/Frameworks that are not installed in standard prefix/location do this:
-```bash
-export CMAKE_PREFIX_PATH=/path/to/your/kde:/path/to/your/qt:/path/to/something-else:$CMAKE_PREFIX_PATH
-```
-
 ### 2. Prepare build/install location
+All sources/binaries will end up in subtitlecomposer directory in your home dir. Change the first line below to install/download elsewhere.
 ```bash
 scpath="$HOME/subtitlecomposer"
 mkdir -p $scpath/src
 export PKG_CONFIG_PATH=$scpath/lib/pkgconfig:$PKG_CONFIG_PATH
+```
+If you want to use Qt/KDE/Frameworks that are not installed in standard prefix/location do this:
+```bash
+export CMAKE_PREFIX_PATH=/path/to/your/kde:/path/to/your/qt:/path/to/something-else:$CMAKE_PREFIX_PATH
 ```
 
 ### 3. Build/install sphinxbase
@@ -96,7 +102,7 @@ You can `git checkout` some particular branch or apply patches/changes to source
 ```bash
 cd $scpath/src/subtitlecomposer
 export CMAKE_PREFIX_PATH=$scpath:$CMAKE_PREFIX_PATH
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$scpath -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF -DCMAKE_CXX_FLAGS="-I $scpath/include"
+cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$scpath -DKDE_INSTALL_LIBDIR=lib -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF -DCMAKE_CXX_FLAGS="-I $scpath/include"
 make -j4
 make install
 ```
