@@ -13,6 +13,12 @@ Subtitle Composer can be built/installed on all linux distributions. Since recen
 
 Most linux distributions should already include Subtitle Composer. If you want to build latest version from git yourself [instructions can be found here](https://github.com/maxrd2/subtitlecomposer/wiki/Building-from-sources).
 
+## Submitting useful stack trace and good crash reports
+Subtitle Composer installed from your distro repository is likely not reflecting latest version and very likely is missing the debug symbols. To paste useful stack trace in bug report please do following:
+
+  * Build the application with debug symbols - [instructions](https://github.com/maxrd2/subtitlecomposer/wiki/Building-from-sources) should take you around 20 minutes
+  * Reproduce the crash and copy/paste the [stack trace](https://github.com/maxrd2/subtitlecomposer/wiki/Stack-Trace)
+
 ## Contributing
 **Developers** - if you would like to contribute some code please check [coding style doc](https://github.com/maxrd2/subtitlecomposer/blob/master/README.CodingStyle.md).
 
