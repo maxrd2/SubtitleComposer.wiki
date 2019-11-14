@@ -1,5 +1,5 @@
 To end up with useful stack trace you should build the application yourself. It will take you around 20 minutes.
-Please follow the instructios [here](https://github.com/maxrd2/subtitlecomposer/wiki/Building-from-sources)
+Please follow the instructios [here](Building-from-sources)
 
 #### 1. Load the app through the `gdb` debugger
 Open shell/terminal and execute following (assuming you have built and installed the app under `$HOME/subtitlecomposer`):
@@ -32,7 +32,7 @@ Thread 1 "subtitlecompose" received signal SIGTSTP, Stopped (user).
 ```
 
 #### 5. Copy/paste **all** the output lines to the report
-When pasting terminal output to github issue please wrap it in code markdown so it's more readable.
+When pasting terminal output to project issue please wrap it in code markdown so it's more readable.
 Before and after pasting include ` ``` ` characters like this:
 ````
 ```

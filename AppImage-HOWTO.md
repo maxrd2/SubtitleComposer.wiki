@@ -8,7 +8,7 @@ Using AppImage is fairly simple. There are three steps to it:
 
 
 ### Step 1: Download AppImage file
-Latest Subtitle Composer can be downloaded from [GitHub Releases Page](https://github.com/maxrd2/subtitlecomposer/releases)
+Latest Subtitle Composer can be downloaded from [Project Releases Page](https://invent.kde.org/kde/subtitlecomposer/-/releases)
 
 First entry titled "Latest git master" contains binary with latest changes to the application.
 Entries below are stable releases.

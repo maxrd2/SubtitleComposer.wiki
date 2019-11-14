@@ -94,7 +94,7 @@ make install
 
 ### 5. Clone subtitlecomposer git repository
 ```bash
-git clone https://github.com/maxrd2/subtitlecomposer.git $scpath/src/subtitlecomposer
+git clone https://invent.kde.org/kde/subtitlecomposer.git $scpath/src/subtitlecomposer
 ```
 You can `git checkout` some particular branch or apply patches/changes to source at this point.
 
